@@ -1,7 +1,7 @@
 {
   "name": "@niko464/eslint-config",
-  "version": "0.2.0",
-  "description": "Shared ESLint flat-config blocks: a comment ban, an effect-hook ban and @shadcn/lint",
+  "version": "0.3.0",
+  "description": "Shared ESLint flat-config blocks: a comment ban, an effect-hook ban, @shadcn/lint, and a typeSafety block that bans `as`, `!` and four anti-slop patterns",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/niko464-personal-projects/conventions.git",
@@ -16,7 +16,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "src/anti-slop/LICENSE",
+    "src/anti-slop/UPSTREAM.md"
   ],
   "engines": {
     "node": ">=20.19"
@@ -30,11 +32,14 @@
   },
   "peerDependencies": {
     "@typescript-eslint/parser": ">=8.40.0",
-    "eslint": "^9.30.0 || ^10.0.0"
+    "eslint": "^9.30.0 || ^10.0.0",
+    "typescript-eslint": ">=8.40.0"
   },
   "devDependencies": {
     "@types/estree": "1.0.9",
     "@typescript-eslint/parser": "8.71.1",
-    "eslint": "10.12.0"
+    "@typescript-eslint/utils": "8.71.1",
+    "eslint": "10.12.0",
+    "typescript-eslint": "8.71.1"
   }
 }

@@ -1,6 +1,8 @@
 import { plugin as shadcnPlugin } from '@shadcn/lint';
 import tsParser from '@typescript-eslint/parser';
 import type { ESLint, Linter } from 'eslint';
+import tseslint from 'typescript-eslint';
+import { antiSlopPlugin } from './anti-slop/index.ts';
 import { noComments } from './no-comments.ts';
 import { noEffectHooks } from './no-effect-hooks.ts';
 
@@ -42,6 +44,25 @@ export const shadcn: Linter.Config[] = [
       'shadcn/no-inline-styles': 'error',
       'shadcn/no-unknown-classes': 'error',
       'shadcn/require-static-classes': 'error',
+    },
+  },
+];
+
+export const typeSafety: Linter.Config[] = [
+  {
+    name: '@niko464/type-safety',
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { '@typescript-eslint': tseslint.plugin, 'anti-slop': antiSlopPlugin },
+    rules: {
+      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+      '@typescript-eslint/no-non-null-assertion': 'error',
+      '@typescript-eslint/no-extra-non-null-assertion': 'error',
+      '@typescript-eslint/no-non-null-asserted-optional-chain': 'error',
+      'anti-slop/no-unknown-parameters': 'error',
+      'anti-slop/no-unknown-returns': 'error',
+      'anti-slop/no-object-parameters': 'error',
+      'anti-slop/no-module-mocking': 'error',
     },
   },
 ];
